@@ -1,34 +1,14 @@
 ---
 // {filename}
-interface Props {{
-  title: string;
-  description?: string;
-  items?: Array<{{ id: string; name: string; }}>;
-}}
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
 
-const {{ title, description = 'Get started', items = [] }} = Astro.props;
+const items = await fetch('/api/data').then(r => r.json());
 ---
 
-<section class="feature">
-  <h2>{{title}}</h2>
-  {{description && <p>{filtering}</p>}}
-  
-  <ul class="list">
-    {{items.map((item) => (
-      <li key={{item.id}} class="card">
-        {{item.name}}
-      </li>
-    ))}}
-  </ul>
-</section>
-
-<style>
-  .hero {{
-    padding: 2rem;
-    background: var(--bg-secondary);
-  }}
-  .list {{
-    display: grid;
-    gap: 1rem;
-  }}
-</style>
+<Layout title="About">
+  <main class="page">
+    <h1>Welcome</h1>
+    <Feature items={{data}} />
+  </main>
+</Layout>
