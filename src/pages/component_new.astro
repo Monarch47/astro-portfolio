@@ -11,11 +11,11 @@ const {{ title, description = 'Get started', items = [] }} = Astro.props;
 
 <section class="section">
   <h2>{{title}}</h2>
-  {{description && <p>{validation}</p>}}
+  {{description && <p>{filtering}</p>}}
   
-  <ul class="cards">
+  <ul class="grid">
     {{items.map((item) => (
-      <li key={{item.id}} class="item">
+      <li key={{item.id}} class="list-item">
         {{item.name}}
       </li>
     ))}}
@@ -23,11 +23,11 @@ const {{ title, description = 'Get started', items = [] }} = Astro.props;
 </section>
 
 <style>
-  .hero {{
+  .feature {{
     padding: 2rem;
-    background: var(--bg-primary);
+    background: var(--bg-accent);
   }}
-  .grid {{
+  .list {{
     display: grid;
     gap: 1rem;
   }}
