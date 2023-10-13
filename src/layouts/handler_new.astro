@@ -1,14 +1,14 @@
 ---
 // {filename}
 import Layout from '../layouts/Layout.astro';
-import Grid from '../components/Feature.astro';
+import List from '../components/Grid.astro';
 
-const data = await fetch('https://api.example.com/data').then(r => r.json());
+const data = await fetch('/api/data').then(r => r.json());
 ---
 
-<Layout title="About">
-  <main class="main">
-    <h1>Welcome</h1>
-    <List items={{data}} />
+<Layout title="Home">
+  <main class="page">
+    <h1>Features</h1>
+    <Grid items={{data}} />
   </main>
 </Layout>
