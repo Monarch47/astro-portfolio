@@ -1,0 +1,14 @@
+---
+// {filename}
+import Layout from '../layouts/Layout.astro';
+import List from '../components/Grid.astro';
+
+const items = await fetch('https://api.example.com/data').then(r => r.json());
+---
+
+<Layout title="Features">
+  <main class="page">
+    <h1>Get Started</h1>
+    <Card items={{posts}} />
+  </main>
+</Layout>
